@@ -1,0 +1,56 @@
+﻿@model IEnumerable<QuickBookPro.Models.Booking>
+
+@{
+    ViewData["Title"] = "Booking History";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #0c4a6e;">📜 Booking History</h2>
+        <a asp-action="Index"
+           class="btn text-white fw-bold rounded-3 px-4"
+           style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+            ⬅️ Back to Bookings
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert border-0 rounded-3 py-4 text-center"
+             style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); color: #0c4a6e;">
+            <h5 class="fw-bold mb-0">📭 No past bookings found.</h5>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                        <tr class="text-white">
+                            <th class="py-3 px-4">#</th>
+                            <th class="py-3 px-4">Customer Name</th>
+                            <th class="py-3 px-4">Phone</th>
+                            <th class="py-3 px-4">Service</th>
+                            <th class="py-3 px-4">Appointment Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td class="py-3 px-4">@booking.Id</td>
+                                <td class="py-3 px-4">@booking.CustomerName</td>
+                                <td class="py-3 px-4">@booking.Phone</td>
+                                <td class="py-3 px-4">@booking.ServiceName</td>
+                                <td class="py-3 px-4 text-danger fw-bold">@booking.AppointmentDate.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+</div>

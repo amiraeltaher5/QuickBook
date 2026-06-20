@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Revenue Report";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #0c4a6e;">💰 Revenue Report</h2>
+        <a asp-controller="Booking" asp-action="Index"
+           class="btn text-white fw-bold rounded-3 px-4"
+           style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+            ⬅️ Back to Bookings
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4"
+                 style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);">
+                <h5 class="fw-bold" style="color: #065f46;">📅 Today's Revenue</h5>
+                <h2 class="fw-bold" style="color: #065f46;">@ViewBag.DailyRevenue EGP</h2>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4"
+                 style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+                <h5 class="fw-bold" style="color: #0c4a6e;">📆 This Week's Revenue</h5>
+                <h2 class="fw-bold" style="color: #0c4a6e;">@ViewBag.WeeklyRevenue EGP</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-white text-center rounded-top-4 py-3"
+             style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+            <h5 class="mb-0 fw-bold">🏅 Top Earning Services</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                    <tr class="text-white">
+                        <th class="py-3 px-4">Service</th>
+                        <th class="py-3 px-4">Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var service in (IEnumerable<(string ServiceName, decimal TotalRevenue)>)ViewBag.TopServices)
+                    {
+                        <tr>
+                            <td class="py-3 px-4">@service.ServiceName</td>
+                            <td class="py-3 px-4 fw-bold" style="color: #065f46;">@service.TotalRevenue EGP</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

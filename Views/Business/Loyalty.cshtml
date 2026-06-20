@@ -1,0 +1,58 @@
+﻿@model IEnumerable<(string CustomerName, int Points, string Level)>
+
+@{
+    ViewData["Title"] = "Customer Loyalty";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #0c4a6e;">🏆 Customer Loyalty Program</h2>
+        <a asp-controller="Booking" asp-action="Index"
+           class="btn text-white fw-bold rounded-3 px-4"
+           style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+            ⬅️ Back to Bookings
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-white text-center rounded-top-4 py-4"
+             style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+            <h4 class="mb-1 fw-bold">⭐ Top Customers</h4>
+            <p class="mb-0 opacity-75">Ranked by loyalty points</p>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+                    <tr class="text-white">
+                        <th class="py-3 px-4">Rank</th>
+                        <th class="py-3 px-4">Customer Name</th>
+                        <th class="py-3 px-4">Points</th>
+                        <th class="py-3 px-4">Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int rank = 1;
+                    }
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td class="py-3 px-4 fw-bold">@rank</td>
+                            <td class="py-3 px-4">@customer.CustomerName</td>
+                            <td class="py-3 px-4">
+                                <span class="badge rounded-pill"
+                                      style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+                                    @customer.Points pts
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">@customer.Level</td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

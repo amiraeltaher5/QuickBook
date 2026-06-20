@@ -1,0 +1,71 @@
+﻿@model QuickBookPro.ViewModels.RegisterVM
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4 py-4"
+                     style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                    <h3 class="mb-1 fw-bold">📝 Register</h3>
+                    <p class="mb-0 opacity-75">Create your account</p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="UserName" class="form-control form-control-lg rounded-3" placeholder="Enter username..." />
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="Password" class="form-control form-control-lg rounded-3" placeholder="Enter password..." />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="ConfirmPassword" class="form-control form-control-lg rounded-3" placeholder="Confirm password..." />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Address" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="Address" class="form-control form-control-lg rounded-3" placeholder="Enter address..." />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-lg text-white fw-bold rounded-3"
+                                    style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                                ✅ Create Account
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <span class="text-secondary">Already have an account?</span>
+                            <a asp-action="Login" class="fw-bold" style="color: #0891b2;">Login</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,97 @@
+﻿@model IEnumerable<QuickBookPro.Models.Booking>
+
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="container mt-5">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert border-0 rounded-3 py-3 px-4 mb-4"
+             style="background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46;">
+            <h5 class="fw-bold mb-0">✅ @TempData["SuccessMessage"]</h5>
+        </div>
+    }
+
+    <p class="text-secondary small">👁️ You have visited this page <strong>@ViewBag.VisitCount</strong> time(s).</p>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #0c4a6e;">📋 All Bookings</h2>
+        <div class="d-flex gap-2">
+            <a asp-action="Logs"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #475569, #1e293b);">
+                📋 Logs
+            </a>
+            <a asp-controller="Business" asp-action="Loyalty"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #f59e0b, #b45309);">
+                👑 Loyalty
+            </a>
+            <a asp-controller="Business" asp-action="Revenue"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #10b981, #065f46);">
+                💰 Revenue
+            </a>
+            <a asp-controller="Business" asp-action="Reschedule"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #8b5cf6, #5b21b6);">
+                🧠 Reschedule
+            </a>
+            <a asp-action="History"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+                📜 History
+            </a>
+            <a asp-action="New"
+               class="btn text-white fw-bold rounded-3 px-4"
+               style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                ➕ New Booking
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                    <tr class="text-white">
+                        <th class="py-3 px-4">#</th>
+                        <th class="py-3 px-4">Customer Name</th>
+                        <th class="py-3 px-4">Phone</th>
+                        <th class="py-3 px-4">Service</th>
+                        <th class="py-3 px-4">Appointment Date</th>
+                        <th class="py-3 px-4">Price</th>
+                        <th class="py-3 px-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td class="py-3 px-4">@booking.Id</td>
+                            <td class="py-3 px-4">@booking.CustomerName</td>
+                            <td class="py-3 px-4">@booking.Phone</td>
+                            <td class="py-3 px-4">@booking.ServiceName</td>
+                            <td class="py-3 px-4">@booking.AppointmentDate.ToString("dd MMM yyyy")</td>
+                            <td class="py-3 px-4 fw-bold" style="color: #065f46;">@booking.Price EGP</td>
+                            <td class="py-3 px-4">
+                                <form asp-action="Delete" method="post">
+                                    <input type="hidden" name="id" value="@booking.Id" />
+                                    <button type="submit"
+                                            class="btn btn-sm text-white fw-bold rounded-3"
+                                            style="background: linear-gradient(135deg, #ef4444, #b91c1c);"
+                                            onclick="return confirm('Are you sure?')">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

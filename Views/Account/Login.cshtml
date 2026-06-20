@@ -1,0 +1,66 @@
+﻿@model QuickBookPro.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4 py-4"
+                     style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                    <h3 class="mb-1 fw-bold">🔐 Login</h3>
+                    <p class="mb-0 opacity-75">Welcome back!</p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger rounded-3 mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Username" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="Username" class="form-control form-control-lg rounded-3" placeholder="Enter username..." />
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold text-secondary"></label>
+                            <input asp-for="Password" class="form-control form-control-lg rounded-3" placeholder="Enter password..." />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label text-secondary">Remember Me</label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-lg text-white fw-bold rounded-3"
+                                    style="background: linear-gradient(135deg, #0891b2, #0c4a6e);">
+                                🔑 Login
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <span class="text-secondary">Don't have an account?</span>
+                            <a asp-action="Register" class="fw-bold" style="color: #0891b2;">Register</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
